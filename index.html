@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>С Новым годом, Софья! &mdash; открытка от Кирилла</title>
+  <meta name="description" content="Личная новогодняя открытка для Софьи от Кирилла: тёплые слова, ёлка, которую надо нарядить, снежный шар, падающая звезда, письмо, салют и кнопка, которую лучше не нажимать.">
+  <meta name="theme-color" content="#0a1322">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="С Новым годом, Софья!">
+  <meta property="og:description" content="Открытка от Кирилла: тёплые слова, ёлка, снежный шар, пара сюрпризов и большой салют.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="catSit" viewBox="0 0 64 72">
+      <g fill="currentColor">
+        <path d="M14 70c0-12 4-19 10-23-5-3-8-8-8-14 0-5 2-9 5-12V8l10 8h2l10-8v13c3 3 5 7 5 12 0 6-3 11-8 14 6 4 10 11 10 23z"/>
+        <path d="M48 68c9 0 12-6 7-13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="25.5" cy="31" rx="2.7" ry="3.2" fill="#f1cf8c"/>
+      <ellipse cx="38.5" cy="31" rx="2.7" ry="3.2" fill="#f1cf8c"/>
+      <ellipse cx="25.5" cy="31.4" rx="1" ry="2.2" fill="#0a1526"/>
+      <ellipse cx="38.5" cy="31.4" rx="1" ry="2.2" fill="#0a1526"/>
+      <path d="M30.6 36.5h2.8L32 38.6z" fill="#f1cf8c" opacity=".85"/>
+      <path d="M20 36.5l-7-1.6M20 38.6l-7 1.6M44 36.5l7-1.6M44 38.6l7 1.6" fill="none" stroke="#f1cf8c" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="catSleep" viewBox="0 0 84 52">
+      <g fill="currentColor">
+        <path d="M6 48C3 36 12 25 28 24c10-9 32-9 42 0 8 4 11 15 8 24z"/>
+        <path d="M11 30L10 18l9 6zM23 24l5-11 5 12z"/>
+      </g>
+      <path d="M72 44c8 1 9 6 1 6H50" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path d="M17 37q3 2.6 6 0M28 37q3 2.6 6 0" fill="none" stroke="#f1cf8c" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M25 41h2.6l-1.3 1.8z" fill="#f1cf8c" opacity=".85"/>
+      <path d="M14 41l-6 1M20 43l-5 2M36 41l6 1M34 43l5 2" fill="none" stroke="#f1cf8c" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+    <symbol id="catPaw" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <path d="M12 12.4c-2.7 0-5.6 2.7-5.6 5.4 0 1.8 1.5 2.5 3.1 2.3 1-.1 1.7-.5 2.5-.5s1.5.4 2.5.5c1.6.2 3.1-.5 3.1-2.3 0-2.7-2.9-5.4-5.6-5.4z"/>
+        <ellipse cx="5.5" cy="10.6" rx="2.1" ry="2.7" transform="rotate(-20 5.5 10.6)"/>
+        <ellipse cx="9.6" cy="6.3" rx="2.1" ry="2.9" transform="rotate(-7 9.6 6.3)"/>
+        <ellipse cx="14.4" cy="6.3" rx="2.1" ry="2.9" transform="rotate(7 14.4 6.3)"/>
+        <ellipse cx="18.5" cy="10.6" rx="2.1" ry="2.7" transform="rotate(20 18.5 10.6)"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#slova">Перейти к открытке</a>
+
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ======================= КОНВЕРТ ======================= -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro__scene" aria-hidden="true">
+      <span class="intro__moon"></span>
+      <span class="intro__hill intro__hill--a"></span>
+      <span class="intro__hill intro__hill--b"></span>
+      <svg class="cat intro__cat" viewBox="0 0 64 72"><use href="#catSit"/></svg>
+    </div>
+    <div class="intro__inner">
+      <p class="intro__kicker">Новый год &middot; 2027</p>
+      <p class="intro__title" id="introTitle">Тебе письмо</p>
+      <p class="intro__sub">От Кирилла, с теплом и капелькой магии</p>
+
+      <div class="envelope" id="envelope">
+        <span class="env__glow" aria-hidden="true"></span>
+        <span class="env__back"></span>
+        <span class="env__letter" aria-hidden="true">
+          <span class="env__note">
+            <b>Софье</b>
+            <i>от Кирилла &middot; 2027</i>
+          </span>
+        </span>
+        <span class="env__flap"></span>
+        <span class="env__front"></span>
+        <span class="env__stamp" aria-hidden="true">
+          <svg viewBox="0 0 64 80" aria-hidden="true">
+            <rect x="3" y="3" width="58" height="74" rx="3" fill="#fbf6ea" stroke="#c9b48a" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <rect x="8" y="8" width="48" height="64" fill="#14273f"/>
+            <circle cx="17" cy="19" r="5" fill="#f1cf8c"/>
+            <text x="35" y="24" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#e6c17c">2027</text>
+            <path d="M20 66 L32 36 L44 66 Z" fill="#1f5a4a"/>
+            <path d="M24 55h16M27 47h10" stroke="#2a6e5b" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="env__post" aria-hidden="true">
+          <svg viewBox="0 0 130 64" fill="none" stroke="currentColor" aria-hidden="true">
+            <g stroke-width="2" stroke-linecap="round">
+              <path d="M2 20c7-6 12 6 19 0s12 6 19 0 12 6 19 0 12 6 19 0"/>
+              <path d="M2 32c7-6 12 6 19 0s12 6 19 0 12 6 19 0 12 6 19 0"/>
+              <path d="M2 44c7-6 12 6 19 0s12 6 19 0 12 6 19 0 12 6 19 0"/>
+            </g>
+            <circle cx="100" cy="32" r="26" stroke-width="2.4"/>
+            <circle cx="100" cy="32" r="20" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="100" y="30" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">31.12</text>
+            <text x="100" y="43" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">2026</text>
+          </svg>
+        </span>
+        <button class="env__seal" id="sealBtn" type="button" aria-label="Открыть письмо">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v20M3.34 7l17.32 10M20.66 7L3.34 17"/>
+            <path d="M12 6l-2.2-2.2M12 6l2.2-2.2M12 18l-2.2 2.2M12 18l2.2 2.2M6.8 9.1L4 8.6M7.4 13.6L4 14.4M17.2 9.1L20 8.6M16.6 13.6L20 14.4"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="btn btn--gold" id="openBtn" type="button">Открыть письмо</button>
+      <p class="intro__hint">Со звуком интереснее &mdash; но его можно выключить в любой момент</p>
+    </div>
+  </div>
+
+  <!-- ======================= САЙТ ======================= -->
+  <div class="site" id="site">
+
+    <button class="sound" id="soundToggle" type="button" aria-pressed="true" aria-label="Выключить звук" title="Звук (клавиша M)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.2l4.3 3.7V5.8L7.2 9.5H4z"/>
+        <path class="sound__wave" d="M15 9.2a4 4 0 0 1 0 5.6"/>
+        <path class="sound__wave" d="M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/>
+        <path class="sound__slash" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+      </svg>
+    </button>
+
+    <main>
+      <!-- Герой -->
+      <section class="hero" id="hero" aria-labelledby="heroTitle">
+        <div class="hero__sky" aria-hidden="true">
+          <span class="hero__moon"><svg class="cat hero__cat" viewBox="0 0 64 72"><use href="#catSit"/></svg></span>
+          <span class="hero__year">2027</span>
+          <svg class="hero__skyline" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <g fill="#0f2040" opacity=".9">
+              <path d="M0 320V250h64v-20h40v20h54v-38l30-24 30 24v38h66v-30h62v30h70v-44l34-28 34 28v44h84v-26h50v26h58v-36l28-22 28 22v36h66v-22h54v22h60v-40l32-26 32 26v40h74v-24h52v24h52v70z"/>
+            </g>
+            <g fill="#12233f">
+              <path d="M132 252 L182 222 L232 252 V312 H132 Z"/>
+              <path d="M300 264 L336 242 L372 264 V312 H300 Z"/>
+              <path d="M470 258 L512 230 L554 258 V312 H470 Z"/>
+              <rect x="616" y="214" width="72" height="100" class="sky-church"/>
+              <path d="M608 214 L652 178 L696 214 Z" class="sky-church"/>
+              <rect x="638" y="150" width="28" height="64" class="sky-church"/>
+              <path d="M752 238 L819 198 L886 238 V312 H752 Z"/>
+              <rect x="846" y="206" width="12" height="22"/>
+              <path d="M1052 254 L1105 224 L1158 254 V312 H1052 Z"/>
+              <path d="M1246 264 L1284 240 L1322 264 V312 H1246 Z"/>
+            </g>
+            <g fill="#133c35">
+              <path d="M488 250 L502 282 H494 L508 312 H468 L482 282 H474 Z"/>
+              <path d="M712 224 L730 262 H720 L738 302 H686 L704 262 H694 Z"/>
+              <path d="M930 232 L950 274 H938 L958 314 H902 L922 274 H910 Z"/>
+              <path d="M1010 262 L1024 288 H1016 L1030 314 H990 L1004 288 H996 Z"/>
+              <path d="M392 268 L404 290 H398 L410 314 H374 L386 290 H380 Z"/>
+              <path d="M1196 266 L1208 288 H1202 L1214 314 H1178 L1190 288 H1184 Z"/>
+            </g>
+            <path d="M638 150 C 626 138 640 128 652 110 C 664 128 678 138 666 150 Z" fill="#e6c17c" opacity=".9" class="sky-church"/>
+            <path class="sky-church" d="M652 92v18M644 100h16" stroke="#e6c17c" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M512 258 L555 230 L598 258 M132 252 L182 222 L232 252 M300 264 L336 242 L372 264 M752 238 L819 198 L886 238 M1052 254 L1105 224 L1158 254 M1246 264 L1284 240 L1322 264" stroke="#dbe7f6" stroke-opacity=".32" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <g fill="#f1cf8c">
+              <rect x="152" y="268" width="14" height="16" rx="1"/>
+              <rect x="192" y="268" width="14" height="16" rx="1" opacity=".75"/>
+              <rect x="318" y="276" width="12" height="14" rx="1" opacity=".8"/>
+              <rect x="488" y="272" width="12" height="14" rx="1"/>
+              <rect x="520" y="272" width="12" height="14" rx="1" opacity=".7"/>
+              <rect x="632" y="236" width="12" height="26" rx="6" class="sky-church"/>
+              <rect x="660" y="236" width="12" height="26" rx="6" opacity=".8" class="sky-church"/>
+              <rect x="774" y="256" width="16" height="18" rx="1"/>
+              <rect x="800" y="256" width="16" height="18" rx="1" opacity=".8"/>
+              <rect x="838" y="258" width="14" height="16" rx="1"/>
+              <rect x="862" y="258" width="14" height="16" rx="1" opacity=".65"/>
+              <rect x="1072" y="270" width="14" height="16" rx="1"/>
+              <rect x="1110" y="270" width="14" height="16" rx="1" opacity=".75"/>
+              <rect x="1264" y="278" width="12" height="14" rx="1" opacity=".8"/>
+            </g>
+            <use href="#catSit" x="841" y="182" width="22" height="25" style="color:#0b1729"/>
+            <path d="M0 306 C 140 292 250 312 400 300 C 560 288 690 310 820 300 C 980 290 1120 312 1260 302 C 1350 296 1400 302 1440 298 L1440 320 L0 320 Z" fill="#0b1729"/>
+            <path d="M0 306 C 140 292 250 312 400 300 C 560 288 690 310 820 300 C 980 290 1120 312 1260 302 C 1350 296 1400 302 1440 298" stroke="#dbe7f6" stroke-opacity=".16" stroke-width="2" fill="none"/>
+          </svg>
+          <div class="garland" id="garland"></div>
+        </div>
+
+        <div class="wrap hero__inner">
+          <p class="hero__date anim" style="--d:.05s"><span aria-hidden="true">✦</span> Новый год &middot; 2027</p>
+          <h1 class="hero__title" id="heroTitle" tabindex="-1">
+            <span class="line"><span class="line__in" style="--d:.14s">С Новым годом,</span></span>
+            <span class="line"><span class="line__in" style="--d:.30s"><em>Софья!</em></span></span>
+          </h1>
+          <p class="hero__sub anim" style="--d:.46s">Привет, Софья! Это открытка от Кирилла. Внутри тёплые слова, ёлка, которую надо нарядить, снежный шар, пара сюрпризов, котики и большой салют.</p>
+
+          <ul class="hero__tags anim" style="--d:.54s" aria-label="Что внутри">
+            <li>4 причины</li>
+            <li>ёлка</li>
+            <li>снежный шар</li>
+            <li>салют</li>
+            <li>котики</li>
+          </ul>
+
+          <div class="count anim" style="--d:.64s" role="timer" aria-label="До Нового года осталось">
+            <div class="count__cell"><span class="count__num" id="cdDays">00</span><span class="count__label" id="cdDaysL">дней</span></div>
+            <div class="count__cell"><span class="count__num" id="cdHours">00</span><span class="count__label" id="cdHoursL">часов</span></div>
+            <div class="count__cell"><span class="count__num" id="cdMins">00</span><span class="count__label" id="cdMinsL">минут</span></div>
+            <div class="count__cell"><span class="count__num" id="cdSecs">00</span><span class="count__label" id="cdSecsL">секунд</span></div>
+          </div>
+          <p class="count__note" id="cdNote" hidden>С Новым 2027 годом! Праздник уже наступил.</p>
+
+          <a class="hero__cue anim" style="--d:.82s" href="#slova">
+            <span>Листай дальше</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+        </div>
+        <div class="hero__glow" aria-hidden="true"></div>
+      </section>
+
+      <!-- Тёплые слова -->
+      <section class="section" id="slova" aria-labelledby="slovaTitle">
+        <div class="wrap">
+          <header class="sec-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__n">01</span> Тёплые слова</p>
+            <h2 class="sec-title" id="slovaTitle">Четыре причины,<br>почему с тобой хорошо</h2>
+            <p class="lead">Без открыток из магазина. Только то, что правда думаю.</p>
+          </header>
+
+          <div class="notes">
+            <svg class="cat notes__cat" viewBox="0 0 84 52" aria-hidden="true"><use href="#catSleep"/></svg>
+            <article class="note" data-reveal>
+              <span class="note__n">01</span>
+              <h3>С тобой спокойно</h3>
+              <p>Ты умеешь слушать так, что становится легче. Даже если проблема никуда не делась, после разговора с тобой она уже не такая страшная.</p>
+            </article>
+            <article class="note" data-reveal style="--rd:.08s">
+              <span class="note__n">02</span>
+              <h3>С тобой смешно</h3>
+              <p>Можно смеяться над полной ерундой и чувствовать себя при этом абсолютно нормальным человеком. Проверено не раз.</p>
+            </article>
+            <article class="note" data-reveal style="--rd:.16s">
+              <span class="note__n">03</span>
+              <h3>Ты рядом</h3>
+              <p>Ты не пропадаешь, когда трудно, и помогаешь так, что не чувствуешь себя обязанным. Это дорогого стоит.</p>
+            </article>
+            <article class="note" data-reveal style="--rd:.24s">
+              <span class="note__n">04</span>
+              <h3>Ты настоящая</h3>
+              <p>Без масок, без понтов и без попыток казаться кем-то другим. С тобой можно быть собой, и это взаимно.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Наряди ёлку -->
+      <section class="section" id="yelka" aria-labelledby="treeTitle">
+        <div class="wrap">
+          <header class="sec-head sec-head--center" data-reveal>
+            <p class="eyebrow eyebrow--center"><span class="eyebrow__n">02</span> Наряди ёлку</p>
+            <h2 class="sec-title" id="treeTitle">Семь шариков и звезда</h2>
+            <p class="lead lead--center">Нажимай на ёлку, а игрушки я повешу сам. Когда шариков станет семь, сверху загорится звезда и всё засверкает. Проверено.</p>
+          </header>
+
+          <div class="tree__stage" data-reveal>
+            <div class="tree__meta"><span id="treeCount">0</span> / 7 <span class="tree__dot" aria-hidden="true">✦</span> <span id="treeHint">жми на ёлку</span></div>
+            <button class="tree__hit" id="treeBtn" type="button" aria-label="Повесить шарик на ёлку">
+              <svg class="tree__svg" viewBox="0 0 340 440" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5a4a"/><stop offset="1" stop-color="#123a33"/></linearGradient>
+                  <radialGradient id="tgS" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#fff5cc"/><stop offset=".5" stop-color="#e6c17c"/><stop offset="1" stop-color="#9c7430"/></radialGradient>
+                  <radialGradient id="oG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0c9"/><stop offset=".55" stop-color="#e6c17c"/><stop offset="1" stop-color="#9c7430"/></radialGradient>
+                  <radialGradient id="oR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0d6"/><stop offset=".55" stop-color="#e88f8f"/><stop offset="1" stop-color="#9c3f3f"/></radialGradient>
+                  <radialGradient id="oB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e3f1ff"/><stop offset=".55" stop-color="#8fb7e0"/><stop offset="1" stop-color="#3f639c"/></radialGradient>
+                  <radialGradient id="oW" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4eee3"/><stop offset="1" stop-color="#b9b0a0"/></radialGradient>
+                </defs>
+                <ellipse cx="170" cy="424" rx="128" ry="10" fill="#050b16" opacity=".55"/>
+                <rect x="158" y="350" width="24" height="46" rx="4" fill="#3b2c22"/>
+                <path d="M130 388 H210 L196 428 H144 Z" fill="#8a3a30"/>
+                <path d="M126 386 H214 V396 H126 Z" fill="#b0503f"/>
+                <path d="M170 46 L252 168 H88 Z" fill="url(#tg1)"/>
+                <path d="M170 118 L286 262 H54 Z" fill="url(#tg1)"/>
+                <path d="M170 190 L318 360 H22 Z" fill="url(#tg1)"/>
+                <path d="M96 160 C 130 150 160 170 196 158 C 218 152 236 158 246 166 L252 168 H88 Z" fill="#eaf2ff" opacity=".13"/>
+                <path d="M68 250 C 110 238 150 258 200 246 C 240 238 268 250 280 260 L286 262 H54 Z" fill="#eaf2ff" opacity=".11"/>
+                <path d="M40 344 C 90 332 140 352 200 340 C 250 330 292 344 306 356 L318 360 H22 Z" fill="#eaf2ff" opacity=".09"/>
+                <path class="tree__string" id="treeGarland" d="M170 56 C 234 92 226 136 132 166 C 68 190 244 236 282 256 C 244 292 100 326 48 344" fill="none" stroke="#e6c17c" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+                <g id="treeLights"></g>
+                <g id="treeOrns"></g>
+                <polygon class="tree__star" id="treeStar" points="170,0 176.5,17.1 194.7,18 180.5,29.4 185.3,47 170,37 154.7,47 159.5,29.4 145.3,18 163.5,17.1" fill="url(#tgS)"/>
+              </svg>
+              <svg class="cat tree__cat" viewBox="0 0 64 72" aria-hidden="true"><use href="#catSit"/></svg>
+            </button>
+            <p class="tree__msg" id="treeMsg" aria-live="polite">Пока пусто. Один клик &mdash; и появится первый шарик.</p>
+            <button class="btn btn--ghost btn--sm tree__reset" id="treeReset" type="button">Нарядить заново</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Снежный шар -->
+      <section class="section" id="shar" aria-labelledby="globeTitle">
+        <div class="wrap">
+          <header class="sec-head sec-head--center" data-reveal>
+            <p class="eyebrow eyebrow--center"><span class="eyebrow__n">03</span> Снежный шар</p>
+            <h2 class="sec-title" id="globeTitle">Потряси его как следует</h2>
+            <p class="lead lead--center">Нажми на шар &mdash; внутри поднимется метель. Внутри, кстати, живут домик, снеговик, кот и маленькая ёлка. Найди всех.</p>
+          </header>
+
+          <div class="globe__stage" data-reveal>
+            <button class="globe__ball" id="globeBtn" type="button" aria-label="Потрясти снежный шар">
+              <span class="globe__glass">
+                <span class="globe__scene" aria-hidden="true">
+                  <svg viewBox="0 0 200 200" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="gSky" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#24406b"/><stop offset=".55" stop-color="#14294a"/><stop offset="1" stop-color="#0c1a30"/></radialGradient>
+                      <linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fb"/><stop offset="1" stop-color="#c2d5ea"/></linearGradient>
+                    </defs>
+                    <rect width="200" height="200" fill="url(#gSky)"/>
+                    <circle cx="62" cy="58" r="26" fill="#f6e3b4" opacity=".14"/>
+                    <circle cx="62" cy="58" r="17" fill="#f6e3b4"/>
+                    <path d="M0 132 C 40 118 80 128 110 122 C 140 116 170 126 200 120 L200 200 L0 200 Z" fill="#d7e4f3"/>
+                    <path d="M0 146 C 50 134 110 144 200 136 L200 200 L0 200 Z" fill="url(#gSnow)"/>
+                    <rect x="50" y="140" width="6" height="12" fill="#4a3527"/>
+                    <path d="M53 84 L72 112 H63 L78 136 H28 L43 112 H34 Z" fill="#1f5a4a"/>
+                    <path d="M53 84 L72 112 H63 L78 136 H53 Z" fill="#2a6e5b" opacity=".65"/>
+                    <path d="M53 84l5 8h-10z" fill="#eaf2ff" opacity=".85"/>
+                    <rect x="128" y="120" width="42" height="30" fill="#2b3f5e"/>
+                    <path d="M122 122 L149 98 L176 122 Z" fill="#f2f6fb"/>
+                    <rect x="138" y="128" width="10" height="10" fill="#f1cf8c"/>
+                    <rect x="154" y="128" width="10" height="10" fill="#f1cf8c" opacity=".8"/>
+                    <rect x="147" y="139" width="8" height="11" fill="#3b2c22"/>
+                    <rect x="162" y="104" width="6" height="14" fill="#3b2c22"/>
+                    <g fill="#3a2f2a">
+                      <ellipse cx="98" cy="148" rx="9" ry="11"/>
+                      <circle cx="98" cy="135" r="6.5"/>
+                      <path d="M91 132l-3-8 7 4zM105 132l3-8-7 4z"/>
+                      <path d="M105 153c8 2 11 7 8 11" stroke="#3a2f2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="28" cy="150" r="8" fill="#f6f9fd"/>
+                    <circle cx="28" cy="138" r="6" fill="#f6f9fd"/>
+                    <circle cx="28" cy="128" r="4.5" fill="#f6f9fd"/>
+                    <path d="M31 128l6 1-6 2z" fill="#e88f5f"/>
+                    <path d="M0 162 C 40 154 70 162 100 158 C 140 153 170 162 200 156 L200 200 L0 200 Z" fill="#f3f8fe"/>
+                  </svg>
+                  <span class="globe__snow globe__snow--calm" id="globeCalm"></span>
+                  <span class="globe__snow globe__snow--storm" id="globeStorm"></span>
+                  <span class="globe__swirl"></span>
+                </span>
+                <span class="globe__shine"></span>
+              </span>
+              <span class="globe__base" aria-hidden="true"><span class="globe__plate">2027</span></span>
+            </button>
+            <p class="globe__msg" id="globeMsg" aria-live="polite">Пока тихо. Снег ждёт команды.</p>
+          </div>
+        </div>
+      </section>
+      <!-- Падающая звезда -->
+      <section class="section" id="zhelanie" aria-labelledby="wishTitle">
+        <div class="wrap">
+          <div class="skybox" data-reveal>
+            <span class="shoot" id="shoot" aria-hidden="true"></span>
+            <svg class="cat skybox__cat" viewBox="0 0 64 72" aria-hidden="true"><use href="#catSit"/></svg>
+            <p class="eyebrow eyebrow--center"><span class="eyebrow__n">04</span> Падающая звезда</p>
+            <h2 class="sec-title sec-title--sm" id="wishTitle">Загадай желание</h2>
+            <p class="lead lead--center">Зажмурься на секунду и загадай. А если в голову ничего не приходит, жми на кнопку, я подскажу.</p>
+            <p class="skybox__wish is-empty" id="wishText" aria-live="polite">Здесь появится желание&hellip;</p>
+            <button class="btn btn--gold" id="wishBtn" type="button"><span class="btn__star" aria-hidden="true">✦</span> Загадать желание</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Кнопка, которую лучше не нажимать -->
+      <section class="section prank" id="prank" aria-labelledby="prankTitle">
+        <div class="wrap">
+          <div class="prank__box" id="prankBox" data-reveal>
+            <p class="eyebrow eyebrow--center"><span class="eyebrow__n">05</span> Бонус</p>
+            <h2 class="sec-title sec-title--sm" id="prankTitle">Кнопка, которую лучше не нажимать</h2>
+            <p class="lead lead--center prank__lead" id="prankLead">Серьёзно. Я тебя предупредил. Ничего хорошего там нет.</p>
+            <button class="prank__btn" id="prankBtn" type="button"><span id="prankBtnLabel">Не нажимать</span></button>
+            <svg class="cat prank__cat" viewBox="0 0 64 72" aria-hidden="true"><use href="#catSit"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Письмо -->
+      <section class="section" id="pismo" aria-labelledby="pismoTitle">
+        <div class="wrap">
+          <header class="sec-head sec-head--center" data-reveal>
+            <p class="eyebrow eyebrow--center"><span class="eyebrow__n">06</span> Письмо</p>
+            <h2 class="sec-title" id="pismoTitle">Если коротко,<br>то вот</h2>
+          </header>
+
+          <article class="paper" data-reveal>
+            <span class="paper__snap" aria-hidden="true">
+              <img src="assets/cats/cats-duo.webp" alt="" width="900" height="700" loading="lazy" decoding="async">
+              <span class="paper__snap-cap">мы с тобой, если что</span>
+              <svg class="paper__clip" viewBox="0 0 24 48" fill="none" aria-hidden="true"><path d="M8 14v22a6 6 0 0 0 12 0V10a5 5 0 0 0-10 0v22a2.5 2.5 0 0 0 5 0V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="paper__stamp" aria-hidden="true">
+              <svg viewBox="0 0 64 80" aria-hidden="true">
+                <rect x="3" y="3" width="58" height="74" rx="3" fill="#fbf6ea" stroke="#c9b48a" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <rect x="8" y="8" width="48" height="64" fill="#14273f"/>
+                <circle cx="17" cy="19" r="5" fill="#f1cf8c"/>
+                <text x="35" y="24" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#e6c17c">2027</text>
+                <path d="M20 66 L32 36 L44 66 Z" fill="#1f5a4a"/>
+                <path d="M24 55h16M27 47h10" stroke="#2a6e5b" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="paper__post" aria-hidden="true">
+              <svg viewBox="0 0 130 64" fill="none" stroke="currentColor" aria-hidden="true">
+                <g stroke-width="2" stroke-linecap="round">
+                  <path d="M2 20c7-6 12 6 19 0s12 6 19 0 12 6 19 0 12 6 19 0"/>
+                  <path d="M2 32c7-6 12 6 19 0s12 6 19 0 12 6 19 0 12 6 19 0"/>
+                  <path d="M2 44c7-6 12 6 19 0s12 6 19 0 12 6 19 0 12 6 19 0"/>
+                </g>
+                <circle cx="100" cy="32" r="26" stroke-width="2.4"/>
+                <circle cx="100" cy="32" r="20" stroke-width="1" stroke-dasharray="3 3"/>
+                <text x="100" y="30" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">31.12</text>
+                <text x="100" y="43" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">2026</text>
+              </svg>
+            </span>
+            <p class="paper__hi">Софья, привет!</p>
+            <p>Если ты это читаешь, значит, я всё-таки собрался и сделал тебе открытку. Не магазинную, а свою: со словами, которые обычно говорят вслух, но почему-то редко.</p>
+            <p>Спасибо, что ты есть. С тобой легко и в хорошие дни, и в не очень: ты умеешь поддержать, не читая нотаций, и рассмешить так, что всё плохое становится чуть меньше.</p>
+            <p>Пусть в 2027-м всё сложится. Не идеально и не по плану (так даже интереснее), а по-настоящему: чтобы рядом были свои люди, чтобы здоровье не подводило, а поводов для смеха было больше, чем для грусти.</p>
+            <p>И пусть всё, о чём ты боишься сказать вслух, обязательно случится. Я в тебя верю.</p>
+            <p class="paper__ps">P.S. Оставайся собой. Ты классная. Правда.</p>
+            <div class="paper__sign">
+              <span>Кирилл</span>
+              <svg class="paper__flourish" viewBox="0 0 210 16" fill="none" aria-hidden="true"><path d="M3 11c22-9 44 3 66-2s38-8 58 0 46 9 80-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"/></svg>
+              <small>31 декабря 2026</small>
+            </div>
+            <span class="paper__wax" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 2v20M3.34 7l17.32 10M20.66 7L3.34 17"/>
+              </svg>
+            </span>
+          </article>
+        </div>
+      </section>
+      <!-- Котики -->
+      <section class="section cats" id="kotiki" aria-labelledby="catsTitle">
+        <div class="wrap">
+          <header class="sec-head sec-head--center" data-reveal>
+            <p class="eyebrow eyebrow--center"><span class="eyebrow__n">07</span> Котики</p>
+            <h2 class="sec-title" id="catsTitle">Эти два полосатых &mdash;<br>это мы с тобой</h2>
+            <p class="lead lead--center">Смотри на первое фото: это мы. Я слева &mdash; не сплю и делаю вид, что всё под контролем. Ты справа &mdash; пригрелась и уснула. Остальные коты просто зашли посмотреть. Нажми на любого &mdash; замурчит.</p>
+          </header>
+
+          <div class="cats__wall">
+            <figure class="polar polar--main" data-reveal>
+              <button class="polar__btn" type="button" aria-label="Погладить котов: это мы с тобой, они замурчат">
+                <span class="polar__photo">
+                  <img src="assets/cats/cats-duo.webp" alt="Два полосатых кота лежат рядом на лежаке у окна: левый не спит, правый уснул" width="900" height="700" loading="lazy" decoding="async">
+                  <span class="polar__say" aria-hidden="true">муррр&hellip;</span>
+                  <span class="polar__heart" aria-hidden="true">♥</span>
+                  <span class="polar__heart polar__heart--2" aria-hidden="true">♥</span>
+                </span>
+              </button>
+              <figcaption class="polar__cap">Мы с тобой<small>я слева, ты справа. Всё как обычно</small></figcaption>
+            </figure>
+
+            <figure class="polar polar--two" data-reveal style="--rd:.1s">
+              <button class="polar__btn" type="button" aria-label="Погладить кота-соседа: он замурчит">
+                <span class="polar__photo">
+                  <img src="assets/cats/cat-fluffy.webp" alt="Пушистый тёмный кот с зелёными глазами сидит на диване" width="720" height="900" loading="lazy" decoding="async">
+                  <span class="polar__say" aria-hidden="true">мурр&hellip;</span>
+                  <span class="polar__heart" aria-hidden="true">♥</span>
+                  <span class="polar__heart polar__heart--2" aria-hidden="true">♥</span>
+                </span>
+              </button>
+              <figcaption class="polar__cap">Кот-сосед<small>зашёл на огонёк и решил остаться</small></figcaption>
+            </figure>
+
+            <figure class="polar polar--three" data-reveal style="--rd:.2s">
+              <button class="polar__btn" type="button" aria-label="Погладить кота с круглыми глазами: он замурчит">
+                <span class="polar__photo">
+                  <img src="assets/cats/cat-eyes.webp" alt="Полосатый кот с большими круглыми глазами смотрит в камеру" width="1000" height="800" loading="lazy" decoding="async">
+                  <span class="polar__say" aria-hidden="true">мяу!</span>
+                  <span class="polar__heart" aria-hidden="true">♥</span>
+                  <span class="polar__heart polar__heart--2" aria-hidden="true">♥</span>
+                </span>
+              </button>
+              <figcaption class="polar__cap">Круглые глаза<small>смотрит так, будто всё про нас понял</small></figcaption>
+            </figure>
+
+            <figure class="polar polar--four" data-reveal style="--rd:.3s">
+              <button class="polar__btn" type="button" aria-label="Погладить рыжего кота: он замурчит">
+                <span class="polar__photo">
+                  <img src="assets/cats/cat-ginger.webp" alt="Рыжий пушистый кот лежит на ковре и играет с игрушечной мышкой" width="800" height="560" loading="lazy" decoding="async">
+                  <span class="polar__say" aria-hidden="true">мурр&hellip;</span>
+                  <span class="polar__heart" aria-hidden="true">♥</span>
+                  <span class="polar__heart polar__heart--2" aria-hidden="true">♥</span>
+                </span>
+              </button>
+              <figcaption class="polar__cap">Рыжий<small>поймал мышь. Мышь игрушечная, азарт настоящий</small></figcaption>
+            </figure>
+
+            <figure class="polar polar--five" data-reveal style="--rd:.4s">
+              <button class="polar__btn" type="button" aria-label="Погладить кота с бананом: он замурчит">
+                <span class="polar__photo">
+                  <img src="assets/cats/cat-banana.webp" alt="Полосатый кот жуёт игрушечный жёлтый банан" width="640" height="800" loading="lazy" decoding="async">
+                  <span class="polar__say" aria-hidden="true">мур&hellip;</span>
+                  <span class="polar__heart" aria-hidden="true">♥</span>
+                  <span class="polar__heart polar__heart--2" aria-hidden="true">♥</span>
+                </span>
+              </button>
+              <figcaption class="polar__cap">Банан<small>это его банан, не трогай</small></figcaption>
+            </figure>
+          </div>
+          <p class="cats__note" id="catsNote" aria-live="polite">Пока тихо. Нажми на фото.</p>
+        </div>
+      </section>
+
+      <!-- Финал -->
+      <section class="finale" id="finale" aria-labelledby="finaleTitle">
+        <div class="wrap">
+          <span class="finale__star" aria-hidden="true">✦</span>
+          <h2 class="finale__title" id="finaleTitle">С Новым годом,<br><em>Софья!</em></h2>
+          <p class="finale__sub">Пусть 2027-й будет добрым к тебе.</p>
+          <div class="finale__actions">
+            <button class="btn btn--gold" id="saluteBtn" type="button"><span class="btn__star" aria-hidden="true">✦</span> <span id="saluteLabel">Запустить финальный салют</span></button>
+            <a class="btn btn--ghost" id="wishAgain" href="#zhelanie"><span class="btn__star" aria-hidden="true">✦</span> Загадать ещё одно желание</a>
+            <a class="btn btn--ghost" id="prankAgain" href="#prank">Или нажать на ту самую кнопку</a>
+          </div>
+          <p class="finale__msg" id="finaleMsg" aria-live="polite">Салют большой: шесть секунд, восемнадцать залпов и ни одного повтора. Обещаю.</p>
+          <div class="finale__cats" aria-hidden="true">
+            <svg class="cat finale__cat-sit" viewBox="0 0 64 72"><use href="#catSit"/></svg>
+            <svg class="cat finale__cat-sleep" viewBox="0 0 84 52"><use href="#catSleep"/></svg>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__paws" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#catPaw"/></svg><svg viewBox="0 0 24 24"><use href="#catPaw"/></svg><svg viewBox="0 0 24 24"><use href="#catPaw"/></svg><svg viewBox="0 0 24 24"><use href="#catPaw"/></svg><svg viewBox="0 0 24 24"><use href="#catPaw"/></svg></div>
+        <p>Кирилл <span aria-hidden="true">&rarr;</span> Софье <span aria-hidden="true">&middot;</span> Новый год 2027</p>
+        <p class="footer__small">Сделано руками, с любовью и парой сотен строк кода <span aria-hidden="true">♥</span></p>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
