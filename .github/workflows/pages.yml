@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pages
@@ -19,15 +19,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Restore postcard archive
+      - name: Prepare postcard files
         shell: bash
         run: |
+          set -e
           mkdir -p site
-          cat .deploy-payload/site-part-*.txt | tr -d '\r\n ' | base64 --decode > /tmp/postcard.zip
-          unzip -q /tmp/postcard.zip -d site
-          test -f site/index.html
-          test -d site/assets
-          touch site/.nojekyll
+
+          if [ -f index.html ] && [ -d assets ] && [ -d css ] && [ -d js ]; then
+            cp -a index.html assets css js .nojekyll site/
+          else
+            cat .deploy-payload/site-part-*.txt | tr -d '\r\n ' | base64 --decode > /tmp/postcard.zip
+            unzip -q /tmp/postcard.zip -d site
+            test -f site/index.html
+            test -d site/assets
+            cp -a site/index.html site/assets site/css site/js site/.nojekyll .
+            git rm -r .deploy-payload
+            git add index.html assets css js
+            git add -f .nojekyll
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add postcard website files"
+            git push origin HEAD:main
+          fi
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
